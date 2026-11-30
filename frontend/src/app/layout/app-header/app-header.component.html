@@ -39,7 +39,7 @@
         autocomplete="off"
         placeholder="Search objectives, tasks, people"
         aria-keyshortcuts="Control+K"
-        class="h-9 w-full min-w-0 rounded-lg border-[0.667px] border-line bg-page pr-16 pl-[34px] text-[13px] text-ink outline-none placeholder:text-ink-subtle focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 [&::-webkit-search-cancel-button]:appearance-none"
+        class="h-9 w-full min-w-0 rounded-lg border-[0.667px] border-input-line bg-page pr-16 pl-[34px] text-[13px] text-ink outline-none placeholder:text-ink-subtle focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 [&::-webkit-search-cancel-button]:appearance-none"
       />
       <span
         class="pointer-events-none absolute top-[11px] left-[11px] block size-[14px]"
@@ -117,13 +117,7 @@
     </button>
 
     <div class="flex shrink-0 items-start pl-[6px]">
-      <button
-        type="button"
-        class="grid size-7 place-items-center rounded-full bg-linear-135 from-brand-soft to-surface-tint text-[11px] leading-[15.95px] font-semibold text-brand-strong-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        aria-label="Account menu"
-      >
-        {{ userInitials }}
-      </button>
+      <app-account-menu />
     </div>
   </div>
 
@@ -158,6 +152,9 @@
       type="button"
       class="relative flex size-8 shrink-0 items-center justify-center rounded-lg border-[0.667px] border-transparent px-[6px] py-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       aria-label="Search"
+      [attr.aria-expanded]="mobileSearchOpen()"
+      aria-controls="mobile-search-row"
+      (click)="toggleMobileSearch()"
     >
       <span class="relative block size-4" aria-hidden="true">
         <img
@@ -202,15 +199,43 @@
     </button>
 
     <div class="flex shrink-0 items-start pl-[6px]">
-      <button
-        type="button"
-        class="grid size-7 place-items-center rounded-full bg-linear-135 from-brand-soft to-surface-tint text-[11px] leading-[15.95px] font-semibold text-brand-strong-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        aria-label="Account menu"
-      >
-        {{ userInitials }}
-      </button>
+      <app-account-menu />
     </div>
   </div>
+
+  <!-- Phone search row: opens from the search icon, below 1024 px only (no Figma frame yet) -->
+  @if (mobileSearchOpen()) {
+    <div
+      id="mobile-search-row"
+      class="flex items-center gap-2 border-b-[0.667px] border-line-soft bg-surface px-3 py-2 lg:hidden"
+    >
+      <label class="relative flex min-w-0 flex-1 items-center">
+        <span class="sr-only">Search objectives, tasks, people</span>
+        <input
+          #mobileSearchInput
+          type="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          placeholder="Search objectives, tasks, people"
+          class="h-10 w-full min-w-0 rounded-lg border-[0.667px] border-input-line bg-page pr-3 pl-[34px] text-base text-ink outline-none placeholder:text-ink-subtle focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 [&::-webkit-search-cancel-button]:appearance-none"
+          (keydown.escape)="closeMobileSearch()"
+        />
+        <span
+          class="pointer-events-none absolute top-1/2 left-[11px] block size-[14px] -translate-y-1/2"
+          aria-hidden="true"
+        >
+          <img src="/icons/app-shell/search.svg" alt="" class="block size-full max-w-none" />
+        </span>
+      </label>
+      <button
+        type="button"
+        class="h-10 shrink-0 rounded-lg px-2 text-[13px] font-medium text-brand-strong-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        (click)="closeMobileSearch()"
+      >
+        Cancel
+      </button>
+    </div>
+  }
 
   <!-- Phone and tablet tab bar, directly under the top bar (below 1024 px): Figma 1474:2075 -->
   <nav

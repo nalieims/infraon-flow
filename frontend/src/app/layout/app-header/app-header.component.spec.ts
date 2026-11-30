@@ -1,9 +1,11 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 
+import { AuthService } from '../../core/auth/auth.service';
 import { AppHeaderComponent } from './app-header.component';
-
 @Component({ template: '' })
 class EmptyPageComponent {}
 
@@ -30,7 +32,11 @@ describe('AppHeaderComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppHeaderComponent],
-      providers: [provideRouter([{ path: '**', component: EmptyPageComponent }])],
+      providers: [
+        provideRouter([{ path: '**', component: EmptyPageComponent }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AppHeaderComponent);
@@ -56,6 +62,32 @@ describe('AppHeaderComponent', () => {
 
     await goTo('/okrs');
     expect(phoneTitle()).toBe('OKRs');
+  });
+
+  it('shows the signed-in user’s initials in both account buttons after login', async () => {
+    const accountButtons = () => element.querySelectorAll('button[aria-label="Account menu"]');
+    expect(accountButtons()[0].textContent?.trim()).toBe('');
+
+    TestBed.inject(AuthService)
+      .login({ email: 'alex@example.com', password: 'abcdefghij1!' })
+      .subscribe();
+    TestBed.inject(HttpTestingController)
+      .expectOne((request) => request.url.endsWith('auth/login/'))
+      .flush({
+        access: 'access-token',
+        user: {
+          id: 'f189d7eb-5d97-4525-bbdd-2b7ad31c1469',
+          email: 'alex@example.com',
+          full_name: 'Alex Morgan',
+          timezone: 'Asia/Kolkata',
+        },
+      });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(accountButtons()).toHaveLength(2);
+    expect(accountButtons()[0].textContent?.trim()).toBe('AM');
+    expect(accountButtons()[1].textContent?.trim()).toBe('AM');
   });
 
   it('names the notification buttons with the unread count and shows the badge', () => {

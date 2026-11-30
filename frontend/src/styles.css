@@ -40,14 +40,21 @@
   /* Selected Personal workspace card (Figma 1408:480). */
   --color-violet-soft: #f5f3ff;
   --color-line: rgba(0, 0, 0, 0.09);
+  /* Text-input border: black at 9%, the exact Figma value. */
+  --color-input-line: rgba(0, 0, 0, 0.09);
   --color-line-soft: rgba(0, 0, 0, 0.06);
   --color-control-border: #767676;
   --color-track: #f4f4f5;
   --color-danger: #ef4444;
   --color-danger-ink: #b91c1c;
+  /* Sign-in error banner */
+  --color-danger-soft: #fef2f2;
+  --color-danger-line: #fecaca;
   --color-success: #10b981;
   --color-success-ink: #047857;
   --color-success-soft: #ecfdf5;
+  /* "On track" pill border on the Sign-in panel (Figma 1408:38). */
+  --color-success-line: #a7f3d0;
   --color-warn: #f59e0b;
   --color-warn-ink: #b45309;
   --color-on-brand: #ffffff;
@@ -58,6 +65,8 @@
   --color-brand-icon: #6366f1;
   --shadow-button: 0 1px 1px rgba(99, 102, 241, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
   --shadow-card: 0 1px 1.5px rgba(16, 24, 40, 0.06), 0 1px 1px rgba(16, 24, 40, 0.04);
+  /* Centred card on the new-password pages (Figma 1621:1136, 1621:1228). */
+  --shadow-auth-card: 0 2px 4px -1px rgba(16, 24, 40, 0.04), 0 4px 8px -2px rgba(16, 24, 40, 0.06);
 }
 
 .app-dark {
@@ -73,14 +82,18 @@
   --color-surface-tint: #1c1c2e;
   --color-violet-soft: #221d3a;
   --color-line: rgba(255, 255, 255, 0.12);
+  --color-input-line: rgba(255, 255, 255, 0.18);
   --color-line-soft: rgba(255, 255, 255, 0.08);
   --color-control-border: #a1a1aa;
   --color-track: #27272a;
   --color-danger: #f87171;
   --color-danger-ink: #fca5a5;
+  --color-danger-soft: #450a0a;
+  --color-danger-line: #7f1d1d;
   --color-success: #34d399;
   --color-success-ink: #6ee7b7;
   --color-success-soft: #d1fae5;
+  --color-success-line: #065f46;
   --color-warn: #fbbf24;
   --color-warn-ink: #fcd34d;
   --color-page: #09090b;
@@ -88,6 +101,7 @@
   --color-badge: #ef4444;
   --color-brand-icon: #818cf8;
   --shadow-card: 0 1px 1.5px rgba(0, 0, 0, 0.4), 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-auth-card: 0 2px 4px -1px rgba(0, 0, 0, 0.4), 0 4px 8px -2px rgba(0, 0, 0, 0.3);
 }
 
 @layer components {
@@ -168,4 +182,16 @@ body {
 
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/*
+ * Tailwind 4 no longer gives buttons a pointer cursor. Restore it for every enabled button,
+ * so all clickable buttons show the hand cursor without adding cursor-pointer to each one.
+ */
+@layer base {
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }

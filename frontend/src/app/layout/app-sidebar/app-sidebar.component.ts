@@ -1,6 +1,16 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  output,
+} from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { EMPTY, catchError } from 'rxjs';
 
+import { AuthService } from '../../core/auth/auth.service';
 /** One menu row: where it goes and which Figma icon it shows (icon size in px). */
 interface SidebarLink {
   label: string;
@@ -30,11 +40,25 @@ export class AppSidebarComponent {
 
   /** Emitted when the collapse/expand button is pressed. */
   readonly collapseToggle = output<void>();
+
   /** True when the sidebar is shown inside the mobile menu drawer (close button instead of collapse). */
   readonly inDrawer = input(false, { transform: booleanAttribute });
 
   /** Emitted when the drawer should close: the close button or a menu link was pressed. */
   readonly closeRequested = output<void>();
+
+  // ----- Injected services -----
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  // ----- Signed-in user, from the global AuthService (empty before login) -----
+  /** The user's full name, for example "Alex Morgan". */
+  protected readonly userName = computed(() => this.authService.currentUser()?.full_name ?? '');
+  /** The user's email, shown where the design has a role: the API has no role yet. */
+  protected readonly userEmail = computed(() => this.authService.currentUser()?.email ?? '');
+  /** The user's initials for the avatar, for example "AM". */
+  protected readonly userInitials = this.authService.userInitials;
+
   // Static sample data from the Figma design.
   protected readonly workspaceLinks: readonly SidebarLink[] = [
     {
@@ -87,7 +111,27 @@ export class AppSidebarComponent {
     iconWidth: 15.32,
     iconHeight: 16,
   };
-  protected readonly userName = 'Priya Raman';
-  protected readonly userRole = 'Team Lead · Product';
-  protected readonly userInitials = 'PR';
+
+  /** True while the logout request waits for the server, so a second press does nothing. */
+  private signingOut = false;
+
+  /**
+   * "Log out" button: asks the server to revoke the refresh cookie, then opens the sign-in page.
+   * The session is cleared in the browser even if the request fails.
+   */
+  protected readonly logOut = (): void => {
+    if (this.signingOut) {
+      return;
+    }
+    this.signingOut = true;
+    this.authService
+      .logout()
+      .pipe(catchError(() => EMPTY))
+      .subscribe({
+        complete: () => {
+          this.signingOut = false;
+          this.router.navigate(['/login']);
+        },
+      });
+  };
 }

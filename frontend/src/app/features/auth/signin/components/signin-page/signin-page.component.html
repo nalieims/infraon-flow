@@ -1,0 +1,320 @@
+<div
+  class="relative min-h-dvh bg-surface font-inter leading-[normal] text-ink antialiased lg:grid lg:grid-cols-[minmax(0,600fr)_minmax(0,840fr)]"
+>
+  <!-- Left panel, desktop only: Figma 1408:11 -->
+  <aside
+    class="hidden flex-col gap-10 overflow-hidden border-r-[0.667px] border-line-soft bg-surface-tint px-14 py-12 lg:flex"
+    aria-label="Infraon Flow overview"
+  >
+    <!-- Space for the logo row, which sits on top of this panel (see <main>) -->
+    <div class="aspect-[400/83] w-[250px] shrink-0" aria-hidden="true"></div>
+
+    <div class="flex flex-col gap-3.5">
+      <h2 class="max-w-[460px] text-[34px] leading-[39.1px] font-bold tracking-[-1.02px]">
+        Connect strategy with everyday execution.
+      </h2>
+      <p class="max-w-[440px] text-[15px] leading-[23.25px] text-ink-muted">
+        Set objectives, measure the key results that prove them, and plan the work that moves them,
+        in one place for you and your team.
+      </p>
+    </div>
+
+    <!-- Sample objective and My Day cards: Figma 1408:24 -->
+    <div class="flex flex-col gap-4" aria-hidden="true">
+      <div
+        class="flex max-w-[460px] flex-col gap-3.5 rounded-xl border-[0.667px] border-line-soft bg-surface px-5 py-[18px] shadow-card"
+      >
+        <div class="flex items-center gap-2.5">
+          <span
+            class="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-icon"
+          >
+            <span
+              class="icon-mask size-[13px] [--icon:url(/icons/create-account/compass.svg)]"
+            ></span>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13.5px] font-semibold">Deliver an onboarding experience teams love</p>
+            <p class="text-[12px] leading-[17.4px] text-ink-subtle">O-2 · Product · Q4 2026</p>
+          </div>
+          <span
+            class="flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border-[0.667px] border-success-line bg-success-soft px-[9px] text-[11.5px] leading-[11.5px] font-medium text-success-ink"
+          >
+            <span class="size-1.5 rounded-[3px] bg-success"></span>
+            On track
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="relative h-1.5 min-w-10 flex-1 overflow-hidden rounded-full bg-track">
+            <span class="absolute inset-y-0 left-0 w-[29%] rounded-full bg-success"></span>
+            <span
+              class="absolute inset-y-0 left-[23.73%] w-0.5 bg-ink opacity-55 shadow-[0_0_0_1px_var(--color-surface)]"
+            ></span>
+          </div>
+          <p class="min-w-[34px] text-right text-[12.5px] font-semibold">29%</p>
+        </div>
+
+        <ul class="flex flex-col gap-2 border-t-[0.667px] border-line-soft pt-3">
+          <li class="flex items-center gap-2.5">
+            <span class="grid size-3 shrink-0 place-items-center">
+              <img
+                src="/icons/sign-in/key-result.svg"
+                alt=""
+                width="12"
+                height="10"
+                class="h-[9.6px] w-3"
+              />
+            </span>
+            <span class="min-w-0 flex-1 text-[12.5px] text-ink-muted"
+              >Raise 7-day activation rate from 32% to 55%</span
+            >
+            <span class="text-[12.5px] font-bold">39%</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="grid size-3 shrink-0 place-items-center">
+              <img
+                src="/icons/sign-in/key-result.svg"
+                alt=""
+                width="12"
+                height="10"
+                class="h-[9.6px] w-3"
+              />
+            </span>
+            <span class="min-w-0 flex-1 text-[12.5px] text-ink-muted"
+              >Cut median time-to-first-value to 1 day</span
+            >
+            <span class="text-[12.5px] font-bold">2.6 days</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pl-[60px]">
+        <div
+          class="flex max-w-[400px] items-center gap-3.5 rounded-xl border-[0.667px] border-line-soft bg-surface px-5 py-4 shadow-card"
+        >
+          <span class="relative grid size-[52px] shrink-0 place-items-center">
+            <img
+              src="/icons/sign-in/day-ring.svg"
+              alt=""
+              width="52"
+              height="52"
+              class="absolute inset-0 -rotate-90"
+            />
+            <span class="relative text-[13px] font-bold tracking-[-0.39px]">2/6</span>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="flex items-center gap-1.5 text-[13.5px] font-semibold">
+              <span
+                class="icon-mask size-[13px] text-brand-icon [--icon:url(/icons/personal-workspace/my-day.svg)]"
+              ></span>
+              My Day
+            </p>
+            <p class="text-[12px] leading-[17.4px] text-ink-subtle">
+              4 tasks left · due dates stay as they are
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-auto flex flex-wrap gap-4 text-[12px]">
+      <p class="text-ink-subtle">© {{ year }} EverestIMS Technologies</p>
+      <a routerLink="/privacy" class="text-brand-ink hover:underline focus-visible:underline"
+        >Privacy</a
+      >
+      <a routerLink="/terms" class="text-brand-ink hover:underline focus-visible:underline"
+        >Terms</a
+      >
+      <a routerLink="/help" class="text-brand-ink hover:underline focus-visible:underline">Help</a>
+    </footer>
+  </aside>
+
+  <!-- Sign-in form: Figma 1408:97 (desktop), 1312:380 (mobile) -->
+  <main
+    class="flex min-h-dvh min-w-0 flex-col bg-surface px-6 pt-8 pb-7 lg:items-center lg:justify-center lg:p-12"
+  >
+    <div class="mx-auto flex w-full flex-1 flex-col gap-6 lg:max-w-[400px] lg:flex-none">
+      <!-- Logo row: Figma 1312:381 (mobile), 1408:12 (desktop, drawn over the left panel) -->
+      <div class="flex items-center gap-2.5 lg:absolute lg:top-12 lg:left-14">
+        <img
+          src="images/infraon-logo.svg"
+          alt=""
+          class="block h-auto w-[200px] shrink-0 lg:w-[250px]"
+        />
+        <p
+          class="border-l-[0.667px] border-line pl-2.5 text-[20px] leading-5 font-bold tracking-[-0.34px] lg:text-[28px] lg:leading-[22px] lg:tracking-[-0.38px]"
+        >
+          <span class="sr-only">Infraon </span>Flow
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-1.5 pt-3 lg:gap-2 lg:pt-0">
+        <h1
+          class="text-2xl leading-[28.8px] font-semibold tracking-[-0.48px] lg:text-[26px] lg:leading-[31.2px] lg:tracking-[-0.52px]"
+        >
+          <span class="lg:hidden">Sign in</span>
+          <span class="hidden lg:inline">Sign in to Infraon Flow</span>
+        </h1>
+        <p class="text-[14px] leading-[21px] text-ink-muted">
+          Welcome back. Pick up where your team left off.
+        </p>
+      </div>
+
+      <!-- Error banner: Figma 1408:247 -->
+      @if (credentialsRejected()) {
+        <div
+          id="signin-form-error"
+          role="alert"
+          class="flex items-start gap-2 rounded-lg border-[0.667px] border-danger-line bg-danger-soft px-3 py-2.5 text-[12.5px] font-medium text-danger-ink"
+        >
+          <span class="icon-mask icon-error mt-px size-[12.5px] shrink-0" aria-hidden="true"></span>
+          <p class="min-w-0">
+            That email and password don't match. Try again, or
+            <a routerLink="/forgot-password" class="underline">reset your password</a>.
+          </p>
+        </div>
+      } @else if (formError(); as message) {
+        <div
+          id="signin-form-error"
+          role="alert"
+          class="flex items-start gap-2 rounded-lg border-[0.667px] border-danger-line bg-danger-soft px-3 py-2.5 text-[12.5px] font-medium text-danger-ink"
+        >
+          <span class="icon-mask icon-error mt-px size-[12.5px] shrink-0" aria-hidden="true"></span>
+          <p class="min-w-0">{{ message }}</p>
+        </div>
+      }
+
+      <form
+        class="flex flex-col gap-4"
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+        autocomplete="off"
+        novalidate
+      >
+        <div class="flex flex-col gap-1.5">
+          <label for="signin-email" class="text-[12px] font-medium text-ink-muted"
+            >Work email</label
+          >
+          <input
+            id="signin-email"
+            type="email"
+            inputmode="email"
+            formControlName="email"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+            class="field-input"
+            [class.border-input-line]="!errors().email"
+            [class.border-danger]="!!errors().email"
+            [attr.aria-invalid]="errors().email ? 'true' : null"
+            [attr.aria-describedby]="errors().email ? 'signin-email-error' : null"
+          />
+          @if (errors().email; as message) {
+            <app-field-error errorId="signin-email-error">{{ message }}</app-field-error>
+          }
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="signin-password" class="text-[12px] font-medium text-ink-muted"
+              >Password</label
+            >
+            <a
+              routerLink="/forgot-password"
+              class="text-[12.5px] font-medium text-brand-ink hover:underline focus-visible:underline lg:text-[12px]"
+              >Forgot password?</a
+            >
+          </div>
+          @let passwordInvalid = !!errors().password || credentialsRejected();
+          <div class="relative">
+            <input
+              id="signin-password"
+              [type]="passwordVisible() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="new-password"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              class="field-input pr-11 lg:pr-10"
+              [class.border-input-line]="!passwordInvalid"
+              [class.border-danger]="passwordInvalid"
+              [attr.aria-invalid]="passwordInvalid ? 'true' : null"
+              [attr.aria-describedby]="passwordDescribedBy()"
+            />
+            <button
+              type="button"
+              class="absolute top-1.5 right-1.5 grid size-8 place-items-center rounded-lg border-[0.667px] border-transparent text-ink-muted hover:bg-track focus-visible:outline-2 focus-visible:outline-brand lg:size-7"
+              [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="passwordVisible()"
+              aria-controls="signin-password"
+              (click)="togglePassword()"
+            >
+              <img
+                src="/icons/create-account/eye-mobile.svg"
+                alt=""
+                width="16"
+                height="12"
+                class="h-[12.4444px] w-[16.0014px] lg:h-[10.8889px] lg:w-[14.0012px]"
+              />
+            </button>
+          </div>
+          @if (errors().password; as message) {
+            <app-field-error errorId="signin-password-error">{{ message }}</app-field-error>
+          }
+        </div>
+
+        <!-- error state hides this row -->
+        @if (!hasBanner()) {
+          <div class="flex min-h-11 items-center gap-2.5 lg:min-h-0 lg:gap-2">
+            <span class="relative flex size-[18px] shrink-0 lg:size-4">
+              <input
+                id="signin-keep"
+                type="checkbox"
+                checked
+                class="checkbox-tick absolute inset-0 size-full cursor-pointer appearance-none rounded-xs border border-control-border bg-surface checked:border-brand checked:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [--u:1.0714px] lg:[--u:1px]"
+              />
+            </span>
+            <label
+              for="signin-keep"
+              class="cursor-pointer text-[14px] text-ink-muted lg:text-[13px]"
+            >
+              Keep me signed in<span class="hidden lg:inline"> for 30 days</span>
+            </label>
+          </div>
+        }
+        <button
+          type="submit"
+          [disabled]="submitting()"
+          class="flex h-12 w-full items-center justify-center rounded-lg border-[0.667px] border-brand bg-brand px-3.5 text-[15px] font-medium tracking-[-0.075px] text-on-brand shadow-button transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 lg:h-[42px] lg:text-[14px] lg:tracking-[-0.07px]"
+        >
+          {{ submitting() ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+
+      <p class="mt-auto text-center text-[14px] text-ink-muted lg:mt-0 lg:text-[13px]">
+        New to Infraon Flow?
+        <a
+          routerLink="/register"
+          class="font-semibold text-brand-ink hover:underline focus-visible:underline"
+          >Create an account</a
+        >
+      </p>
+
+      <!-- Single sign-on row, desktop only (hidden in the error state) -->
+      @if (!hasBanner()) {
+        <div
+          class="hidden items-center justify-center gap-2 border-t-[0.667px] border-line-soft pt-4 text-[12.5px] lg:flex"
+        >
+          <img src="/icons/sign-in/key.svg" alt="" width="13" height="13" class="size-[12.5px]" />
+          <span class="text-ink-subtle">Company uses single sign-on?</span>
+          <a
+            routerLink="/sso"
+            class="font-medium text-brand-ink hover:underline focus-visible:underline"
+            >Sign in with SSO</a
+          >
+        </div>
+      }
+    </div>
+  </main>
+</div>
