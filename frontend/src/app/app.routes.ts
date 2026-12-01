@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 
 import { authGuard } from './core/guards/auth.guard';
-import { AuthLayout } from './layout/auth-layout/auth-layout';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
@@ -13,13 +12,11 @@ export const routes: Routes = [
     loadChildren: () => import('./features/auth/signup/signup.routes').then((m) => m.SIGNUP_ROUTES),
   },
 
-  // Unauthenticated pages: /login
+  // Sign-in has its own full-screen layout, like sign-up: /login
   {
     path: '',
-    component: AuthLayout,
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
-
   // Authenticated application shell
   {
     path: '',
@@ -65,5 +62,15 @@ export const routes: Routes = [
     ],
   },
 
-  { path: '**', redirectTo: 'dashboard' },
+  // The page every unknown address is redirected to
+  {
+    path: '404',
+    title: 'Page not found · Infraon Flow',
+    loadComponent: () =>
+      import('./features/not-found/components/not-found-page/not-found-page.component').then(
+        (m) => m.NotFoundPageComponent,
+      ),
+  },
+
+  { path: '**', redirectTo: '404' },
 ];

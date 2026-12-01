@@ -242,7 +242,7 @@
               autocapitalize="words"
               required
               class="field-input"
-              [class.border-line]="!errors().fullName"
+              [class.border-input-line]="!errors().fullName"
               [class.border-danger]="!!errors().fullName"
               [attr.aria-invalid]="errors().fullName ? 'true' : null"
               [attr.aria-describedby]="errors().fullName ? 'signup-full-name-error' : null"
@@ -266,7 +266,7 @@
               spellcheck="false"
               required
               class="field-input"
-              [class.border-line]="!errors().email"
+              [class.border-input-line]="!errors().email"
               [class.border-danger]="!!errors().email"
               [attr.aria-invalid]="errors().email ? 'true' : null"
               [attr.aria-describedby]="errors().email ? 'signup-email-error' : null"
@@ -290,7 +290,7 @@
                 spellcheck="false"
                 required
                 class="field-input pr-11 lg:pr-10"
-                [class.border-line]="!errors().password"
+                [class.border-input-line]="!errors().password"
                 [class.border-danger]="!!errors().password"
                 [attr.aria-invalid]="errors().password ? 'true' : null"
                 [attr.aria-describedby]="
@@ -503,7 +503,7 @@
               autocomplete="organization"
               required
               class="field-input"
-              [class.border-line]="!nameError()"
+              [class.border-input-line]="!nameError()"
               [class.border-danger]="!!nameError()"
               [attr.aria-invalid]="nameError() ? 'true' : null"
               [attr.aria-describedby]="
@@ -539,7 +539,7 @@
                   [pt]="{
                     root: {
                       class:
-                        'h-11 w-full items-center gap-2 rounded-lg border-[0.667px] border-line bg-surface px-3 shadow-none lg:h-10',
+                        'h-11 w-full items-center gap-2 rounded-lg border-[0.667px] border-input-line bg-surface px-3 shadow-none lg:h-10',
                     },
                     label: {
                       class:
@@ -565,7 +565,7 @@
               <fieldset class="flex min-w-0 flex-col gap-1.5">
                 <legend class="pb-1.5 text-[12px] font-medium text-ink-muted">Team size</legend>
                 <div
-                  class="flex h-11 items-center gap-0.5 rounded-lg border-[0.667px] border-line bg-surface p-0.5 lg:h-10"
+                  class="flex h-11 items-center gap-0.5 rounded-lg border-[0.667px] border-input-line bg-surface p-0.5 lg:h-10"
                 >
                   @for (size of teamSizes; track size.value) {
                     <label

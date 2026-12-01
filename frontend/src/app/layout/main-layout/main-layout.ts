@@ -14,7 +14,7 @@ import { AppHeaderComponent } from '../app-header/app-header.component';
     <div class="flex h-dvh">
       <aside
         class="hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block"
-        [class.w-61]="!sidebarCollapsed()"
+        [class.w-72]="!sidebarCollapsed()"
         [class.w-16]="sidebarCollapsed()"
       >
         <app-sidebar [collapsed]="sidebarCollapsed()" (collapseToggle)="toggleSidebar()" />

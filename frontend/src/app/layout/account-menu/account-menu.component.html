@@ -1,0 +1,46 @@
+<!-- Account button (same look as before): Figma 1472:912 desktop, 1474:1554 phone -->
+<button
+  type="button"
+  class="grid size-7 place-items-center rounded-full bg-linear-135 from-brand-soft to-surface-tint text-[11px] leading-[15.95px] font-semibold text-brand-strong-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+  aria-label="Account menu"
+  aria-haspopup="dialog"
+  (click)="accountPopover.toggle($event)"
+>
+  {{ userInitials() }}
+</button>
+
+<!-- Account panel: opens under the button. There is no Figma frame for it yet. -->
+<p-popover #accountPopover>
+  <div class="flex w-64 flex-col gap-3">
+    <div class="flex items-center gap-3">
+      <span
+        class="grid size-10 shrink-0 place-items-center rounded-full bg-linear-135 from-brand-soft to-surface-tint text-[13px] font-semibold text-brand-strong-ink"
+        aria-hidden="true"
+        >{{ userInitials() }}</span
+      >
+      <div class="min-w-0">
+        <p class="truncate text-[14px] font-semibold text-ink">{{ userName() }}</p>
+        <p class="truncate text-[12.5px] text-ink-subtle">{{ userEmail() }}</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1 border-t-[0.667px] border-line-soft pt-2">
+      <a
+        routerLink="/change-password"
+        class="flex h-9 items-center gap-3 rounded-md px-2 text-[13px] font-medium text-ink-muted hover:bg-track focus-visible:outline-2 focus-visible:outline-brand"
+        (click)="accountPopover.hide()"
+      >
+        <i class="pi pi-key text-[14px] text-ink-subtle" aria-hidden="true"></i>
+        Reset password
+      </a>
+      <button
+        type="button"
+        class="flex h-9 w-full cursor-pointer items-center gap-3 rounded-md px-2 text-left text-[13px] font-medium text-ink-muted hover:bg-track focus-visible:outline-2 focus-visible:outline-brand"
+        (click)="accountPopover.hide(); signOut()"
+      >
+        <i class="pi pi-sign-out text-[14px] text-ink-subtle" aria-hidden="true"></i>
+        Log out
+      </button>
+    </div>
+  </div>
+</p-popover>

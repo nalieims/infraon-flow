@@ -1,0 +1,21 @@
+<main
+  class="flex min-h-dvh flex-col items-center justify-center gap-7 bg-page px-6 py-12 font-inter leading-[normal] text-ink antialiased"
+>
+  <app-brand-logo />
+
+  <section class="flex w-full max-w-[400px] flex-col items-center gap-5 text-center">
+    <div class="flex flex-col gap-2">
+      <h1 class="text-2xl leading-[28.8px] font-semibold tracking-[-0.48px]">Page not found</h1>
+      <p class="text-[14px] leading-[21px] text-ink-muted">
+        The page you are looking for does not exist or has moved.
+      </p>
+    </div>
+
+    <a
+      routerLink="/login"
+      class="flex h-12 w-full items-center justify-center rounded-lg border-[0.667px] border-brand bg-brand px-3.5 text-[15px] font-medium tracking-[-0.075px] text-on-brand shadow-button transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      Back to sign in
+    </a>
+  </section>
+</main>

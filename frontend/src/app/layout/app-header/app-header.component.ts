@@ -4,14 +4,18 @@ import {
   ElementRef,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AccountMenuComponent } from '../account-menu/account-menu.component';
+
 /** One tab of the phone bottom bar: where it goes and the Tailwind classes that draw its icon. */
 interface BottomTab {
   label: string;
@@ -45,7 +49,7 @@ const SECTIONS: readonly Breadcrumb[] = [
  */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, AccountMenuComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app-header.component.html',
   styleUrl: './app-header.component.css',
@@ -67,7 +71,7 @@ export class AppHeaderComponent {
 
   // ----- Static sample data from the Figma design (replace with real data later) -----
   private readonly workspaceName = 'Infraon Labs';
-  protected readonly userInitials = 'PR';
+
   /** Phone bottom bar tabs (Figma 1474:2075). Icon sizes are Figma's sizes inside the 18 px box. */
   protected readonly bottomTabs: readonly BottomTab[] = [
     {
@@ -98,7 +102,14 @@ export class AppHeaderComponent {
   /** The desktop search box (`#searchInput` in the template). */
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
+  /** The phone search box (`#mobileSearchInput`); it exists only while the search row is open. */
+  private readonly mobileSearchInput =
+    viewChild<ElementRef<HTMLInputElement>>('mobileSearchInput');
+
   // ----- State -----
+
+  /** True while the phone search row is shown under the header. */
+  protected readonly mobileSearchOpen = signal(false);
 
   /**
    * The current address, for example "/okrs/123".
@@ -159,7 +170,24 @@ export class AppHeaderComponent {
     return '';
   });
 
+  constructor() {
+    // The input is created when the row opens; move the keyboard cursor into it.
+    effect(() => {
+      this.mobileSearchInput()?.nativeElement.focus();
+    });
+  }
+
   // ----- Actions -----
+
+  /** Search icon on phones: show or hide the search row. */
+  protected toggleMobileSearch(): void {
+    this.mobileSearchOpen.update((isOpen) => !isOpen);
+  }
+
+  /** Cancel button or Escape: hide the search row. */
+  protected closeMobileSearch(): void {
+    this.mobileSearchOpen.set(false);
+  }
 
   /** Ctrl+K / Cmd+K moves focus to the desktop search box. */
   protected focusSearch(event: Event): void {
