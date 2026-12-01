@@ -29,7 +29,7 @@ export class AccountMenuComponent {
 
   // ----- Signed-in user, from the global AuthService (empty before login) -----
 
-  /** The user's initials for the avatar, for example "PR". */
+  /** The user's initials for the avatar, for example "BH". */
   protected readonly userInitials = this.authService.userInitials;
 
   /** The user's full name, for example "Priya Raman". */
