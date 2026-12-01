@@ -86,8 +86,8 @@ describe('AppHeaderComponent', () => {
     await fixture.whenStable();
 
     expect(accountButtons()).toHaveLength(2);
-    expect(accountButtons()[0].textContent?.trim()).toBe('AM');
-    expect(accountButtons()[1].textContent?.trim()).toBe('AM');
+    expect(accountButtons()[0].textContent?.trim()).toBe('AL');
+    expect(accountButtons()[1].textContent?.trim()).toBe('AL');
   });
 
   it('names the notification buttons with the unread count and shows the badge', () => {

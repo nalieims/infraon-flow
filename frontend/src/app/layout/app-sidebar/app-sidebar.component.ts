@@ -56,7 +56,7 @@ export class AppSidebarComponent {
   protected readonly userName = computed(() => this.authService.currentUser()?.full_name ?? '');
   /** The user's email, shown where the design has a role: the API has no role yet. */
   protected readonly userEmail = computed(() => this.authService.currentUser()?.email ?? '');
-  /** The user's initials for the avatar, for example "AM". */
+  /** The user's initials for the avatar, for example "BH". */
   protected readonly userInitials = this.authService.userInitials;
 
   // Static sample data from the Figma design.

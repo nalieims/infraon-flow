@@ -30,14 +30,11 @@ export class AuthService extends ApiService {
   /** The signed-in user (id, email, full_name, timezone), or null before login. */
   readonly currentUser = this.currentUserState.asReadonly();
 
-  /** First letter of each word of the user's name: "Bhanu Prakash Reddy" → "BPR". Empty before login. */
+    /** First two letters of the user's first name: "Bhanu Prakash Reddy" → "BH". Empty before login. */
   readonly userInitials = computed(() => {
     const fullName = this.currentUserState()?.full_name ?? '';
-    return fullName
-      .split(' ')
-      .filter((word) => word !== '')
-      .map((word) => word[0].toUpperCase())
-      .join('');
+    const firstName = fullName.trim().split(/\s+/)[0];
+    return firstName.slice(0, 2).toUpperCase();
   });
 
   /**

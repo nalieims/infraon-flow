@@ -16,14 +16,27 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { requestIdInterceptor } from './core/interceptors/request-id.interceptor';
 import { workspaceInterceptor } from './core/interceptors/workspace.interceptor';
 
+/** Pages shown to signed-out users: there is no session to restore, so no refresh request is sent. */
+const SIGNED_OUT_PATHS = ['/login', '/register', '/forgot-password', '/reset-password'];
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withFetch(), withInterceptors([requestIdInterceptor, authInterceptor, workspaceInterceptor])),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([requestIdInterceptor, authInterceptor, workspaceInterceptor]),
+    ),
     // Before the first page shows, try to restore the session from the refresh cookie, so a
     // reload keeps the user signed in. It never fails: no cookie just means "signed out".
-    provideAppInitializer(() => firstValueFrom(inject(AuthService).restoreSession())),
+    // Signed-out pages (login, register, forgot/reset password) have nothing to restore: skip refresh.
+    provideAppInitializer(() => {
+      const isSignedOutPage = SIGNED_OUT_PATHS.some((path) => location.pathname.startsWith(path));
+      if (isSignedOutPage) {
+        return Promise.resolve(false);
+      }
+      return firstValueFrom(inject(AuthService).restoreSession());
+    }),
     providePrimeNG({
       theme: {
         preset: Aura,

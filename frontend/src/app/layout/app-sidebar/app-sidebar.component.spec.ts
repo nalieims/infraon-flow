@@ -57,7 +57,7 @@ describe('AppSidebarComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(text()).toContain('AM');
+    expect(text()).toContain('AL');
     expect(text()).toContain('Alex Morgan');
     expect(text()).toContain('alex@example.com');
   });
